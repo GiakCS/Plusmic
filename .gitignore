@@ -14,3 +14,18 @@ server.pid
 *.eml
 /dist/
 .cache
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Plusmic: output dei render e asset pesanti (non versionare audio/video)
+output/
+demo/
+assets/audio/*
+assets/images/*
+!assets/audio/.gitkeep
+!assets/images/.gitkeep
