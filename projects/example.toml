@@ -1,0 +1,33 @@
+# Progetto di esempio: copia questo file per ogni nuovo video.
+# I percorsi sono relativi a QUESTO file.
+
+[project]
+name = "lofi-study-01"                 # nome file e cartella di output
+title = "Lofi Study Music - 3 Hours"   # titolo di lavoro (usato dalla skill metadati)
+duration = "3h"                        # 2h, 1h30m, 600m, 10:00:00 ...
+output_dir = "../output"
+
+[audio]
+tracks = ["../assets/audio/*.mp3"]     # glob, ordine alfabetico (usa prefissi 01_, 02_ ...)
+shuffle = false                        # true = ordine casuale (riproducibile con seed)
+seed = 42
+crossfade = 6.0                        # secondi di dissolvenza tra tracce
+loudness_lufs = -14.0                  # target YouTube; per musica da sonno prova -18
+true_peak = -1.5                       # dBTP massimo, evita distorsioni dopo la ricodifica
+fade_in = 3                            # secondi all'inizio del video
+fade_out = 8                           # secondi alla fine del video
+bitrate = "256k"
+aac_coder = "fast"                     # "twoloop" = qualita max ma ~2x piu lento
+
+[video]
+background = "../assets/images/background.jpg"   # immagine (jpg/png) o clip (mp4/mov) in loop
+resolution = "1920x1080"               # oppure 4k, 1440p, 720p
+fps = 30
+crf = 18                               # qualita x264: piu basso = migliore (18 ~ visivamente lossless)
+preset = "slow"
+segment_seconds = 60                   # durata del segmento statico ripetuto
+clip_crossfade = 1.0                   # dissolvenza fine->inizio per clip in loop
+
+[metadata]                             # campo libero, finisce in render.json
+mood = "calm, focus"
+activity = "study"
